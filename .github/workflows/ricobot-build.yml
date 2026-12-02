@@ -1,0 +1,52 @@
+name: RicoBot build
+
+# Builds the image a codespace builds from .devcontainer/devcontainer.json, starts it the way a codespace does, and
+# pairs through the front door with the headers Codespaces' forwarder sends (deploy/codespace/smoke.sh).
+# MausBot's own release and CI workflows are kept in .github/upstream-workflows, where GitHub does not run them.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - .devcontainer/**
+      - deploy/codespace/**
+      - server/**
+      - src/**
+      - shared/**
+      - packages/**
+      - skills/**
+      - package.json
+      - pnpm-lock.yaml
+      - .github/workflows/ricobot-build.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ricobot-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  codespace-image:
+    name: codespace image builds, starts and pairs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the image (the devcontainer's target and engines)
+        run: docker build --target server --build-arg ENGINES="@anthropic-ai/claude-code @openai/codex" -t ricobot:codespace .
+      - name: Start it as a codespace does and pair like an iPad
+        run: |
+          set -euo pipefail
+          docker run -d --name rb --init --entrypoint sleep \
+            -e CODESPACE_NAME=ricobot-ci -e GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN=app.github.dev \
+            -v "$PWD:/workspaces/RicoBot:ro" -w /workspaces/RicoBot ricobot:codespace infinity
+          docker exec rb bash deploy/codespace/start.sh
+          docker exec rb bash deploy/codespace/smoke.sh
+          docker exec rb claude --version
+          docker exec rb codex --version
+      - name: Server log
+        if: failure()
+        run: docker exec rb tail -60 /tmp/ricobot/server.log || true

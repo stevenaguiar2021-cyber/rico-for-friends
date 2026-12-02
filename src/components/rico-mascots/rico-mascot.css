@@ -1,0 +1,220 @@
+.rm {
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+}
+.rm > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rm svg * {
+  transform-box: view-box;
+}
+.rm .rm-root {
+  transform-origin: 100px 186px;
+}
+.rm.rm-3d {
+  position: relative;
+}
+.rm.rm-3d .rm-root {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 90%;
+}
+.rm .rm-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.rm .rm-frame-blink {
+  opacity: 0;
+}
+.rm.rm-3d .rm-frame-open {
+  animation: rm-frame-open var(--rm-blink, 5.2s) var(--rm-delay, 0s) infinite steps(1, end);
+}
+.rm.rm-3d .rm-frame-blink {
+  animation: rm-frame-blink var(--rm-blink, 5.2s) var(--rm-delay, 0s) infinite steps(1, end);
+}
+.rm.rm-3d.rm-blink-now .rm-frame-open { animation: rm-frame-open-once 220ms steps(1, end) 1; }
+.rm.rm-3d.rm-blink-now .rm-frame-blink { animation: rm-frame-blink-once 220ms steps(1, end) 1; }
+.rm .rm-extra {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rm .rm-extra > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rm .rm-eyes.rm-blinks {
+  animation: rm-blink var(--rm-blink, 5.2s) var(--rm-delay, 0s) infinite;
+}
+.rm.rm-blink-now .rm-eyes.rm-blinks {
+  animation: rm-blink-once 220ms ease-in-out 1;
+}
+
+.rm.rm-live .rm-m-breathe { animation: rm-breathe 3.6s ease-in-out infinite; }
+.rm.rm-live .rm-m-sleep { animation: rm-breathe-deep 5.4s ease-in-out infinite; }
+.rm.rm-live .rm-m-bounce { animation: rm-bounce 0.9s cubic-bezier(.3,.7,.4,1) infinite; }
+.rm.rm-live .rm-m-tilt { animation: rm-tilt 3.2s ease-in-out infinite; }
+.rm.rm-live .rm-m-wiggle { animation: rm-wiggle 0.7s ease-in-out infinite; }
+.rm.rm-live .rm-m-shake { animation: rm-shake 0.32s linear infinite; }
+.rm.rm-live .rm-m-pop { animation: rm-pop 1.6s cubic-bezier(.3,1.6,.5,1) infinite; }
+.rm.rm-spin .rm-root { animation: rm-hop 0.7s cubic-bezier(.3,.7,.4,1) 1; }
+
+.rm.rm-live .rm-sway { animation: rm-sway 3.4s ease-in-out infinite; }
+.rm.rm-live .rm-swish { animation: rm-swish 2.6s ease-in-out infinite; }
+.rm.rm-live .rm-flutter { animation: rm-flutter 2.2s ease-in-out infinite; }
+.rm.rm-live .rm-flap { animation: rm-flap 1.8s ease-in-out infinite; }
+.rm.rm-live .rm-swing { animation: rm-swing 3s ease-in-out infinite; }
+.rm.rm-live .rm-lure { animation: rm-lure 2.8s ease-in-out infinite; }
+.rm.rm-live .rm-delay { animation-delay: -0.6s; }
+.rm .rm-glow { animation: rm-glow 2.4s ease-in-out infinite; }
+.rm.rm-live .rm-scan { animation: rm-scan 2.4s ease-in-out infinite; }
+.rm .rm-dots circle { animation: rm-dot 1.2s ease-in-out infinite; }
+.rm .rm-dots circle:nth-child(2) { animation-delay: 0.2s; }
+.rm .rm-dots circle:nth-child(3) { animation-delay: 0.4s; }
+.rm .rm-zzz { animation: rm-float 3s ease-in-out infinite; }
+.rm .rm-twinkle { animation: rm-twinkle 1.6s ease-in-out infinite; transform-origin: 100px 60px; }
+.rm .rm-drip { animation: rm-drip 1.8s ease-in infinite; }
+.rm .rm-pulse { animation: rm-pulse 1.2s ease-in-out infinite; }
+
+.rm.rm-still *,
+.rm.rm-still .rm-eyes.rm-blinks {
+  animation: none !important;
+}
+.rm.rm-still .rm-frame-blink {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm *,
+  .rm .rm-eyes.rm-blinks {
+    animation: none !important;
+  }
+}
+
+@keyframes rm-frame-open {
+  0%, 95.5% { opacity: 1; }
+  96% { opacity: 0; }
+  98% { opacity: 1; }
+}
+@keyframes rm-frame-blink {
+  0%, 95.5% { opacity: 0; }
+  96% { opacity: 1; }
+  98% { opacity: 0; }
+}
+@keyframes rm-frame-open-once {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes rm-frame-blink-once {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes rm-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+@keyframes rm-blink-once {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.08); }
+}
+@keyframes rm-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 0.985); }
+}
+@keyframes rm-breathe-deep {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.025, 0.97); }
+}
+@keyframes rm-bounce {
+  0%, 100% { transform: translateY(0) scale(1.03, 0.97); }
+  45% { transform: translateY(-7px) scale(0.98, 1.03); }
+}
+@keyframes rm-tilt {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes rm-wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes rm-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+@keyframes rm-pop {
+  0%, 60%, 100% { transform: scale(1); }
+  20% { transform: scale(1.06, 0.95); }
+  35% { transform: scale(0.97, 1.04); }
+}
+@keyframes rm-hop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(-14px) rotate(-8deg); }
+  70% { transform: translateY(0) rotate(4deg); }
+}
+@keyframes rm-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+@keyframes rm-swish {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes rm-flutter {
+  0%, 100% { transform: rotate(0) scale(1); }
+  50% { transform: rotate(-4deg) scale(1.04); }
+}
+@keyframes rm-flap {
+  0%, 100% { transform: rotate(0) scaleX(1); }
+  50% { transform: rotate(-10deg) scaleX(0.86); }
+}
+@keyframes rm-swing {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes rm-lure {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes rm-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes rm-scan {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+}
+@keyframes rm-dot {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes rm-float {
+  0% { opacity: 0; transform: translate(-4px, 8px); }
+  30%, 70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(4px, -8px); }
+}
+@keyframes rm-twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes rm-drip {
+  0% { opacity: 0; transform: translateY(-4px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+@keyframes rm-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}

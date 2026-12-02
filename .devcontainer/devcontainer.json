@@ -1,0 +1,27 @@
+// RicoBot in GitHub Codespaces: the self-hosted server image (the Dockerfile's server stage) with Claude Code and Codex,
+// started by deploy/codespace/start.sh and reached on port 3000. Open the forwarded port on an iPad and pair it.
+{
+  "name": "RicoBot",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "target": "server",
+    "args": { "ENGINES": "@anthropic-ai/claude-code @openai/codex" }
+  },
+  "init": true,
+  "remoteUser": "maus",
+  "updateRemoteUserUID": false,
+  "mounts": ["source=ricobot-data,target=/data,type=volume"],
+  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "RicoBot", "protocol": "http", "onAutoForward": "notify" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "postStartCommand": "bash deploy/codespace/start.sh",
+  "postAttachCommand": "bash deploy/codespace/welcome.sh",
+  "customizations": {
+    "codespaces": { "openFiles": ["deploy/codespace/README.md"] },
+    "vscode": { "settings": { "git.openRepositoryInParentFolders": "never", "terminal.integrated.defaultProfile.linux": "bash" } }
+  }
+}

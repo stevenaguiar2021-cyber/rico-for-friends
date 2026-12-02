@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RicoBot</string>
+    <string name="change_server">Change server</string>
+    <string name="change_server_long">Connect to a different RicoBot</string>
+</resources>
